@@ -63,13 +63,30 @@ Things that keep it fast, and are easy to break:
 
 ## Deploying
 
-The site is fully static. Point any host at the `dist/` folder after `npm run build`.
+The site is fully static. Any host can serve the `dist/` folder after `npm run build`.
 
-Recommended host settings:
+Two configs are included, and you only need one of them:
 
-- Brotli or gzip compression
+**Vercel** — `vercel.json`. Import the repo at
+[vercel.com/new](https://vercel.com/new). Vercel reads the build command and output
+folder from the config, so there is nothing to fill in. Every push to `main` redeploys.
+
+**Netlify** — `netlify.toml`. Import the repo at
+[app.netlify.com/start](https://app.netlify.com/start), or drag the built `dist/` folder
+onto [app.netlify.com/drop](https://app.netlify.com/drop) for a one-off upload.
+
+Both configs set the caching that keeps repeat visits fast:
+
 - `Cache-Control: public, max-age=31536000, immutable` for `/assets/*` and `/fonts/*`
-- `Cache-Control: no-cache` for `index.html`
+- `Cache-Control: public, max-age=0, must-revalidate` for `index.html`
+
+If you deploy somewhere else, copy those headers across. Compression (Brotli or gzip)
+should be on by default.
+
+### Note on GitHub Pages
+
+GitHub Pages serves project sites from a subpath (`/<repo-name>/`), which needs
+`base` in `vite.config.js` plus rewritten image paths. It is not configured here.
 
 ## Content notes
 
